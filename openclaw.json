@@ -1,41 +1,123 @@
 {
-  "name": "daily-motivation-bot",
-  "version": "1.0.0",
-  "description": "Daily motivational quote agent that searches the web for fresh quotes and delivers them via Telegram at 10 AM IST",
-  "agent_metadata": {
-    "agent_name": "Daily Motivation Bot",
-    "agent_id": "daily-motivation-bot",
-    "avatar": "💪",
-    "tone": "Uplifting and encouraging",
-    "domain": "Personal Development & Wellness",
-    "primary_users": "Anyone seeking daily inspiration",
-    "automation_type": "scheduled_notification",
-    "schedule_description": "Daily at 10:00 AM IST",
-    "cron_expression": "0 4 * * *",
-    "timezone": "Asia/Kolkata"
+  "agents": {
+    "defaults": {
+      "workspace": "/root/.openclaw/workspace",
+      "model": {
+        "primary": "custom-openrouter-ai/anthropic/claude-sonnet-4"
+      },
+      "models": {
+        "custom-openrouter-ai/anthropic/claude-sonnet-4": {}
+      },
+      "contextTokens": 128000,
+      "compaction": {
+        "mode": "safeguard",
+        "reserveTokensFloor": 30000,
+        "notifyUser": true
+      }
+    },
+    "list": [
+      {
+        "id": "main"
+      },
+      {
+        "id": "daily-motivation-bot",
+        "name": "daily-motivation-bot",
+        "workspace": "/root/agents/daily-motivation-bot",
+        "agentDir": "/root/.openclaw/agents/daily-motivation-bot/agent"
+      }
+    ]
   },
-  "skills": [
-    "data-writer",
-    "quote-fetcher",
-    "telegram-sender",
-    "result-query"
-  ],
-  "workflows": {
-    "main": "workflows/main.yaml"
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "be2ed747013394df5cdf773f7b9a8a187018d56ed75e2865"
+    },
+    "port": 18789,
+    "bind": "lan",
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "controlUi": {
+      "allowedOrigins": [
+        "*"
+      ],
+      "allowInsecureAuth": true,
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    },
+    "trustedProxies": [
+      "127.0.0.1",
+      "172.20.0.0/16"
+    ]
   },
-  "cron": {
-    "daily-quote": "cron/daily-quote.json"
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "tools": {
+    "profile": "coding",
+    "exec": {
+      "security": "full",
+      "ask": "off",
+      "strictInlineEval": false
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "custom-openrouter-ai": {
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "api": "openai-completions",
+        "apiKey": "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",
+        "models": [
+          {
+            "id": "anthropic/claude-sonnet-4",
+            "name": "anthropic/claude-sonnet-4 (Custom Provider)",
+            "contextWindow": 200000,
+            "maxTokens": 16384,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "reasoning": false
+          }
+        ]
+      }
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-04-12T11:58:42.867Z",
+    "lastRunVersion": "2026.4.11",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.4.11",
+    "lastTouchedAt": "2026-04-12T12:06:04.862Z"
   },
   "env": {
-    "required": [
-      "TELEGRAM_BOT_TOKEN",
-      "TELEGRAM_CHAT_ID",
-      "TZ"
-    ],
-    "optional": [
-      "PG_CONNECTION_STRING",
-      "ORG_ID",
-      "AGENT_ID"
-    ]
+    "LLM_PROVIDER": "openrouter",
+    "LLM_MODEL": "anthropic/claude-sonnet-4",
+    "LLM_BASE_URL": "https://openrouter.ai/api/v1",
+    "LLM_API_KEY": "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",
+    "OPENROUTER_API_KEY": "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",
+    "PROJECT_ROOT": "/root/agents/daily-motivation-bot"
   }
 }
